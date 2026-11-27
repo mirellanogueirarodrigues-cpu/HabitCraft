@@ -11,787 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --dark: #1f352c;
-  --green: #344e41;
-  --light: #a8c5a0;
-  --cream: #f3f2ea;
-  --white: #fff;
-  --text: #24352d;
-  --muted: #758078;
-  --line: #e5e9e2;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  overflow-x: hidden;
-}
-
-h1, h2, h3, .brand {
-  font-family: 'Manrope', sans-serif;
-}
-
-a { text-decoration: none; color: inherit; }
-
-button { font: inherit; }
-
-.progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0;
-  background: var(--light);
-  z-index: 1001;
-}
-
-header {
-  position: fixed;
-  z-index: 1000;
-  top: 3px;
-  left: 0;
-  width: 100%;
-  background: rgba(243,242,234,.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(52,78,65,.09);
-}
-
-.nav {
-  max-width: 1200px;
-  height: 76px;
-  margin: auto;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -1.2px;
-  color: var(--dark);
-}
-
-.brand span { color: #789b70; }
-
-.nav-links {
-  display: flex;
-  gap: 27px;
-  align-items: center;
-}
-
-.nav-links a {
-  font-size: 12px;
-  font-weight: 600;
-  color: #657269;
-  transition: .2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active { color: var(--green); }
-
-.nav-cta {
-  background: var(--dark);
-  color: white !important;
-  padding: 12px 19px;
-  border-radius: 30px;
-}
-
-.menu-btn {
-  display: none;
-  border: 0;
-  background: transparent;
-  color: var(--dark);
-  font-size: 27px;
-  cursor: pointer;
-}
-
-section {
-  padding: 115px 7%;
-}
-
-.container {
-  max-width: 1120px;
-  margin: auto;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #698763;
-  background: #e6ede1;
-  padding: 9px 14px;
-  border-radius: 30px;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #789b70;
-}
-
-h2 {
-  font-size: clamp(32px, 5vw, 53px);
-  line-height: 1.12;
-  letter-spacing: -2px;
-  color: var(--dark);
-  margin: 20px 0;
-}
-
-.section-desc {
-  color: var(--muted);
-  line-height: 1.8;
-  max-width: 620px;
-  font-size: 15px;
-}
-
-.hero {
-  min-height: 730px;
-  padding-top: 155px;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(circle at 85% 45%, rgba(168,197,160,.27), transparent 35%),
-    var(--cream);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  align-items: center;
-  gap: 65px;
-}
-
-.hero h1 {
-  font-size: clamp(52px, 7vw, 83px);
-  line-height: .98;
-  letter-spacing: -5px;
-  color: var(--dark);
-  margin: 26px 0;
-}
-
-.hero h1 span { color: #789b70; }
-
-.hero p {
-  color: #718078;
-  line-height: 1.9;
-  max-width: 480px;
-  font-size: 16px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 13px;
-  margin-top: 32px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  border: 0;
-  border-radius: 30px;
-  padding: 15px 23px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .25s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-}
-
-.btn-primary {
-  background: var(--dark);
-  color: white;
-}
-
-.btn-secondary {
-  border: 1px solid #cbd5c8;
-  color: var(--dark);
-  background: transparent;
-}
-
-.btn:hover { transform: translateY(-3px); }
-
-.hero-art {
-  min-height: 390px;
-  border-radius: 38px;
-  background: linear-gradient(145deg,#dce8d5,#a8c5a0);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.orbit {
-  width: 285px;
-  height: 285px;
-  border: 1px solid rgba(31,53,44,.2);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.orbit::before {
-  content: '';
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 1px dashed rgba(31,53,44,.3);
-  border-radius: 50%;
-}
-
-.hero-icon {
-  font-size: 100px;
-  z-index: 2;
-}
-
-.float-card {
-  position: absolute;
-  padding: 15px 19px;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 12px 35px #1f352c16;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--dark);
-}
-
-.card-one { top: 48px; right: 12px; }
-.card-two { bottom: 45px; left: 8px; }
-
-.hero-bottom {
-  position: absolute;
-  bottom: 30px;
-  left: 7%;
-  color: #89948c;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-/* PROBLEMA */
-
-.problem { background: white; }
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.section-heading .section-desc { margin: auto; }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 17px;
-}
-
-.card {
-  background: #f7f8f4;
-  border: 1px solid var(--line);
-  border-radius: 23px;
-  padding: 27px 22px;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #a8c5a0;
-}
-
-.card-icon {
-  width: 48px;
-  height: 48px;
-  background: #e4ede0;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  font-size: 22px;
-  margin-bottom: 23px;
-}
-
-.card h3 {
-  font-size: 16px;
-  color: var(--dark);
-  margin-bottom: 10px;
-}
-
-.card p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.quote {
-  margin-top: 35px;
-  background: var(--dark);
-  padding: 30px;
-  border-radius: 20px;
-  color: white;
-  text-align: center;
-  font-family: 'Manrope';
-  font-size: clamp(20px,3vw,28px);
-  font-weight: 700;
-}
-
-/* DESCOBERTAS */
-
-.discovery { background: var(--cream); }
-
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-  margin-top: 45px;
-}
-
-.pillar {
-  background: white;
-  padding: 33px;
-  border-radius: 23px;
-}
-
-.pillar-number {
-  color: #8eaa83;
-  font-family: 'Manrope';
-  font-size: 39px;
-  font-weight: 800;
-  margin-bottom: 20px;
-}
-
-.pillar h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
-  color: var(--dark);
-}
-
-.pillar p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.discovery-note {
-  margin-top: 24px;
-  background: #e5ecdf;
-  padding: 25px;
-  border-radius: 17px;
-  line-height: 1.7;
-  color: var(--dark);
-  font-size: 14px;
-}
-
-/* SOLUÇÃO */
-
-.solution {
-  background: var(--dark);
-  color: white;
-}
-
-.solution h2 { color: white; }
-
-.solution .section-desc { color: #c0cec2; }
-
-.solution-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-  margin-top: 40px;
-}
-
-.feature-list {
-  display: grid;
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.feature {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  color: #e2ebe1;
-  font-size: 14px;
-}
-
-.feature span {
-  width: 28px;
-  height: 28px;
-  background: #49644f;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #c6e0bb;
-}
-
-.phone {
-  max-width: 300px;
-  margin: auto;
-  padding: 13px;
-  background: #101e18;
-  border: 5px solid #526a58;
-  border-radius: 38px;
-  box-shadow: 0 30px 60px #0004;
-}
-
-.phone-screen {
-  background: #f4f5ef;
-  border-radius: 26px;
-  min-height: 420px;
-  padding: 25px 18px;
-  color: var(--dark);
-}
-
-.phone-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.phone-welcome {
-  margin-top: 32px;
-  font-family: 'Manrope';
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.phone-sub {
-  color: #859087;
-  font-size: 10px;
-  margin-top: 6px;
-}
-
-.phone-box {
-  background: #e2ecdd;
-  border-radius: 17px;
-  padding: 17px;
-  margin-top: 22px;
-}
-
-.phone-box small {
-  color: #71846b;
-  font-size: 10px;
-}
-
-.phone-box h3 {
-  font-size: 15px;
-  margin-top: 8px;
-}
-
-.phone-progress {
-  height: 6px;
-  border-radius: 10px;
-  background: #cad8c4;
-  margin-top: 14px;
-  overflow: hidden;
-}
-
-.phone-progress span {
-  display: block;
-  width: 65%;
-  height: 100%;
-  background: #66875e;
-  border-radius: 10px;
-}
-
-.phone-task {
-  background: white;
-  padding: 13px;
-  border-radius: 13px;
-  margin-top: 10px;
-  font-size: 11px;
-  display: flex;
-  gap: 9px;
-}
-
-/* FLUXO */
-
-.workflow { background: white; }
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  gap: 13px;
-  margin-top: 55px;
-}
-
-.step {
-  padding: 22px 17px;
-  background: #f5f7f2;
-  border-radius: 20px;
-  position: relative;
-}
-
-.step b {
-  color: #88a47d;
-  font-size: 27px;
-  font-family: 'Manrope';
-}
-
-.step h3 {
-  font-size: 14px;
-  margin: 15px 0 9px;
-  color: var(--dark);
-}
-
-.step p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.step-arrow {
-  position: absolute;
-  right: -13px;
-  top: 35px;
-  z-index: 2;
-  color: #8ba781;
-  font-size: 18px;
-}
-
-/* IA */
-
-.ai { background: #e7eee2; }
-
-.ai-layout {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 55px;
-  align-items: center;
-  margin-top: 40px;
-}
-
-.ai-visual {
-  background: var(--dark);
-  min-height: 330px;
-  border-radius: 30px;
-  display: grid;
-  place-items: center;
-  color: white;
-  text-align: center;
-  padding: 30px;
-}
-
-.ai-symbol {
-  font-size: 75px;
-  margin-bottom: 20px;
-}
-
-.ai-visual h3 { font-size: 22px; }
-
-.ai-visual p {
-  color: #c0cec2;
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-.ai-list {
-  display: grid;
-  gap: 14px;
-}
-
-.ai-item {
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.ai-item strong {
-  color: var(--dark);
-  font-size: 14px;
-}
-
-.ai-item p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 5px;
-  line-height: 1.6;
-}
-
-/* IMPACTO */
-
-.impact { background: white; }
-
-.impact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-top: 40px;
-}
-
-.impact-panel {
-  border: 1px solid var(--line);
-  padding: 30px;
-  border-radius: 23px;
-}
-
-.impact-panel h3 {
-  font-size: 20px;
-  color: var(--dark);
-  margin-bottom: 24px;
-}
-
-.impact-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-  color: #627168;
-}
-
-.impact-row:last-child { border: 0; }
-
-/* FINAL */
-
-.final {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 135px 7%;
-}
-
-.final .brand { color: white; }
-
-.final h2 {
-  color: white;
-  font-size: clamp(37px,6vw,70px);
-  max-width: 850px;
-  margin: 30px auto;
-  letter-spacing: -3px;
-}
-
-.final h2 span { color: var(--light); }
-
-.final p {
-  max-width: 600px;
-  margin: auto;
-  color: #c4d1c4;
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.final .btn {
-  margin-top: 35px;
-  background: var(--light);
-  color: var(--dark);
-}
-
-footer {
-  background: #172920;
-  color: #b9c7b9;
-  padding: 26px 7%;
-  text-align: center;
-  font-size: 11px;
-}
-
-footer strong { color: white; }
-
-/* ANIMAÇÕES */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-  .reveal { opacity: 1; transform: none; }
-}
-
-/* RESPONSIVIDADE */
-
-@media(max-width:850px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    padding: 25px 7%;
-    background: var(--cream);
-    flex-direction: column;
-    align-items: flex-start;
-    box-shadow: 0 15px 20px #0001;
-  }
-
-  .nav-links.open { display: flex; }
-
-  .menu-btn { display: block; }
-
-  .hero-grid, .solution-grid, .ai-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .hero { padding-top: 130px; }
-
-  .hero-art { min-height: 330px; }
-
-  .cards { grid-template-columns: repeat(2,1fr); }
-
-  .steps { grid-template-columns: repeat(2,1fr); }
-
-  .step-arrow { display: none; }
-
-  .pillars { grid-template-columns: 1fr; }
-
-  .impact-grid { grid-template-columns: 1fr; }
-
-  section { padding: 90px 7%; }
-}
-
-@media(max-width:480px) {
-  .hero h1 { letter-spacing: -3px; }
-
-  .cards { grid-template-columns: 1fr; }
-
-  .steps { grid-template-columns: 1fr; }
-
-  .hero-art { min-height: 280px; }
-
-  .orbit { transform: scale(.8); }
-
-  .hero-bottom { display: none; }
-
-  .float-card { font-size: 10px; }
-
-  .quote { font-size: 20px; }
-
-  .final { padding: 100px 7%; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 
 <body>
@@ -799,421 +20,348 @@ footer strong { color: white; }
 <div class="progress" id="progress"></div>
 
 <header>
-  <nav class="nav">
-    <a href="#inicio" class="brand">Habit<span>Craft.</span></a>
+<nav class="nav">
+<a href="#inicio" class="brand">Habit<span>Craft.</span></a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
 
-    <div class="nav-links" id="navLinks">
-      <a href="#problema">O problema</a>
-      <a href="#descobertas">Descobertas</a>
-      <a href="#solucao">A solução</a>
-      <a href="#funcionamento">Funcionamento</a>
-      <a href="#ia">Inteligência artificial</a>
-      <a href="#impacto" class="nav-cta">Nosso impacto ↗</a>
-    </div>
-  </nav>
+<div class="nav-links" id="navLinks">
+<a href="#problema">O problema</a>
+<a href="#descobertas">Descobertas</a>
+<a href="#solucao">A solução</a>
+<a href="#funcionamento">Funcionamento</a>
+<a href="#ia">Inteligência artificial</a>
+<a href="#impacto" class="nav-cta">Nosso impacto ↗</a>
+</div>
+</nav>
 </header>
 
 <main>
 
 <!-- 1. CAPA -->
-
 <section class="hero" id="inicio">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <span class="eyebrow">Tecnologia para o bem-estar</span>
+<div class="container hero-grid">
+<div class="reveal">
+<span class="eyebrow">Tecnologia para o bem-estar</span>
+<h1>Habit<span>Craft</span></h1>
+<p>
+Pequenos hábitos. Grandes transformações.
+Um assistente inteligente para ajudar você a construir
+uma vida mais saudável, respeitando seu próprio ritmo.
+</p>
 
-      <h1>Habit<span>Craft</span></h1>
+<div class="hero-buttons">
+<a href="#solucao" class="btn btn-primary">Conheça o projeto ↗</a>
+<a href="#problema" class="btn btn-secondary">Descubra nossa ideia</a>
+</div>
+</div>
 
-      <p>
-        Pequenos hábitos. Grandes transformações.
-        Um assistente inteligente para ajudar você a construir
-        uma vida mais saudável, respeitando seu próprio ritmo.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#solucao" class="btn btn-primary">Conheça o projeto ↗</a>
-        <a href="#problema" class="btn btn-secondary">Descubra nossa ideia</a>
-      </div>
-    </div>
-
-    <div class="hero-art reveal">
-      <div class="orbit">
-        <div class="hero-icon">🌱</div>
-      </div>
-      <div class="float-card card-one">✦ Evolução gradual</div>
-      <div class="float-card card-two">♡ Saúde no seu ritmo</div>
-    </div>
-  </div>
-
-  <div class="hero-bottom">HÁBITOS • TECNOLOGIA • TRANSFORMAÇÃO</div>
+<div class="hero-art reveal">
+<div class="orbit">
+<div class="hero-icon">🌱</div>
+</div>
+<div class="float-card card-one">✦ Evolução gradual</div>
+<div class="float-card card-two">♡ Saúde no seu ritmo</div>
+</div>
+</div>
+<div class="hero-bottom">HÁBITOS • TECNOLOGIA • TRANSFORMAÇÃO</div>
 </section>
 
 <!-- 2. PROBLEMA -->
-
 <section class="problem" id="problema">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="eyebrow">O desafio</span>
-      <h2>Por que é tão difícil manter uma rotina saudável?</h2>
-      <p class="section-desc">
-        Muitas pessoas desejam sair do sedentarismo, mas acabam desistindo
-        quando tentam seguir rotinas intensas que não combinam com sua realidade.
-      </p>
-    </div>
+<div class="container">
+<div class="section-heading reveal">
+<span class="eyebrow">O desafio</span>
+<h2>Por que é tão difícil manter uma rotina saudável?</h2>
+<p class="section-desc">
+Muitas pessoas desejam sair do sedentarismo, mas acabam desistindo
+quando tentam seguir rotinas intensas que não combinam com sua realidade.
+</p>
+</div>
 
-    <div class="cards">
-      <article class="card reveal">
-        <div class="card-icon">🏃</div>
-        <h3>Começos difíceis</h3>
-        <p>A dificuldade de iniciar uma rotina de exercícios pode afastar os iniciantes.</p>
-      </article>
+<div class="cards">
+<article class="card reveal">
+<div class="card-icon">🏃</div>
+<h3>Começos difíceis</h3>
+<p>A dificuldade de iniciar uma rotina de exercícios pode afastar os iniciantes.</p>
+</article>
 
-      <article class="card reveal">
-        <div class="card-icon">⏰</div>
-        <h3>Falta de tempo</h3>
-        <p>Rotinas exigentes nem sempre cabem nos compromissos diários.</p>
-      </article>
+<article class="card reveal">
+<div class="card-icon">⏰</div>
+<h3>Falta de tempo</h3>
+<p>Rotinas exigentes nem sempre cabem nos compromissos diários.</p>
+</article>
 
-      <article class="card reveal">
-        <div class="card-icon">📉</div>
-        <h3>Frustração</h3>
-        <p>Metas muito altas podem gerar desânimo quando não são alcançadas.</p>
-      </article>
+<article class="card reveal">
+<div class="card-icon">📉</div>
+<h3>Frustração</h3>
+<p>Metas muito altas podem gerar desânimo quando não são alcançadas.</p>
+</article>
 
-      <article class="card reveal">
-        <div class="card-icon">🔄</div>
-        <h3>Desistência</h3>
-        <p>A dificuldade de manter a consistência favorece o abandono precoce.</p>
-      </article>
-    </div>
+<article class="card reveal">
+<div class="card-icon">🔄</div>
+<h3>Desistência</h3>
+<p>A dificuldade de manter a consistência favorece o abandono precoce.</p>
+</article>
+</div>
 
-    <div class="quote reveal">
-      "O problema não é apenas começar. É conseguir continuar."
-    </div>
-  </div>
+<div class="quote reveal">
+"O problema não é apenas começar. É conseguir continuar."
+</div>
+</div>
 </section>
 
 <!-- 3. DESCOBERTAS -->
-
 <section class="discovery" id="descobertas">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="eyebrow">Nossa investigação</span>
-      <h2>Cada pessoa possui uma realidade diferente.</h2>
-      <p class="section-desc">
-        Para compreender as dificuldades dos iniciantes, consideramos
-        três pilares fundamentais na construção de uma rotina.
-      </p>
-    </div>
+<div class="container">
+<div class="section-heading reveal">
+<span class="eyebrow">Nossa investigação</span>
+<h2>Cada pessoa possui uma realidade diferente.</h2>
+<p class="section-desc">
+Para compreender as dificuldades dos iniciantes, consideramos
+três pilares fundamentais na construção de uma rotina.
+</p>
+</div>
 
-    <div class="pillars">
-      <article class="pillar reveal">
-        <div class="pillar-number">01</div>
-        <h3>Nível de atividade atual</h3>
-        <p>Entender como é a rotina de movimento da pessoa antes de sugerir mudanças.</p>
-      </article>
+<div class="pillars">
+<article class="pillar reveal">
+<div class="pillar-number">01</div>
+<h3>Nível de atividade atual</h3>
+<p>Entender como é a rotina de movimento da pessoa antes de sugerir mudanças.</p>
+</article>
 
-      <article class="pillar reveal">
-        <div class="pillar-number">02</div>
-        <h3>Limites físicos</h3>
-        <p>Considerar o histórico de restrições físicas ou médicas informado pelo usuário.</p>
-      </article>
+<article class="pillar reveal">
+<div class="pillar-number">02</div>
+<h3>Limites físicos</h3>
+<p>Considerar o histórico de restrições físicas ou médicas informado pelo usuário.</p>
+</article>
 
-      <article class="pillar reveal">
-        <div class="pillar-number">03</div>
-        <h3>Disponibilidade de tempo</h3>
-        <p>Identificar quanto tempo a pessoa realmente pode dedicar aos novos hábitos.</p>
-      </article>
-    </div>
+<article class="pillar reveal">
+<div class="pillar-number">03</div>
+<h3>Disponibilidade de tempo</h3>
+<p>Identificar quanto tempo a pessoa realmente pode dedicar aos novos hábitos.</p>
+</article>
+</div>
 
-    <div class="discovery-note reveal">
-      <strong>Principal descoberta:</strong>
-      metas genéricas e exigentes podem gerar frustração.
-      Adaptar os objetivos à rotina real favorece a continuidade.
-    </div>
-  </div>
+<div class="discovery-note reveal">
+<strong>Principal descoberta:</strong>
+metas genéricas e exigentes podem gerar frustração.
+Adaptar os objetivos à rotina real favorece a continuidade.
+</div>
+</div>
 </section>
 
 <!-- 4. SOLUÇÃO -->
-
 <section class="solution" id="solucao">
-  <div class="container">
-    <div class="solution-grid">
-      <div class="reveal">
-        <span class="eyebrow">Nossa solução</span>
-        <h2>Conheça o HabitCraft.</h2>
+<div class="container">
+<div class="solution-grid">
+<div class="reveal">
+<span class="eyebrow">Nossa solução</span>
+<h2>Conheça o HabitCraft.</h2>
+<p class="section-desc">
+Um assistente pessoal de saúde baseado em Inteligência Artificial
+que transforma objetivos grandes em pequenas ações possíveis.
+</p>
 
-        <p class="section-desc">
-          Um assistente pessoal de saúde baseado em Inteligência Artificial
-          que transforma objetivos grandes em pequenas ações possíveis.
-        </p>
+<div class="feature-list">
+<div class="feature"><span>✓</span> Personalização de hábitos</div>
+<div class="feature"><span>✓</span> Sugestões de pequenas atividades</div>
+<div class="feature"><span>✓</span> Respeito aos limites individuais</div>
+<div class="feature"><span>✓</span> Acompanhamento do progresso</div>
+<div class="feature"><span>✓</span> Ajustes semanais graduais</div>
+</div>
+</div>
 
-        <div class="feature-list">
-          <div class="feature"><span>✓</span> Personalização de hábitos</div>
-          <div class="feature"><span>✓</span> Sugestões de pequenas atividades</div>
-          <div class="feature"><span>✓</span> Respeito aos limites individuais</div>
-          <div class="feature"><span>✓</span> Acompanhamento do progresso</div>
-          <div class="feature"><span>✓</span> Ajustes semanais graduais</div>
-        </div>
-      </div>
+<div class="phone reveal">
+<div class="phone-screen">
+<div class="phone-top">
+<span>HabitCraft 🌱</span>
+<span>♡</span>
+</div>
 
-      <div class="phone reveal">
-        <div class="phone-screen">
-          <div class="phone-top">
-            <span>HabitCraft 🌱</span>
-            <span>♡</span>
-          </div>
+<div class="phone-welcome">Olá! 👋<br>Vamos no seu ritmo.</div>
+<p class="phone-sub">Sua jornada começa com pequenos passos.</p>
 
-          <div class="phone-welcome">Olá! 👋<br>Vamos no seu ritmo.</div>
-          <p class="phone-sub">Sua jornada começa com pequenos passos.</p>
+<div class="phone-box">
+<small>SEU PROGRESSO</small>
+<h3>Um passo de cada vez!</h3>
+<div class="phone-progress"><span></span></div>
+</div>
 
-          <div class="phone-box">
-            <small>SEU PROGRESSO</small>
-            <h3>Um passo de cada vez!</h3>
-            <div class="phone-progress"><span></span></div>
-          </div>
-
-          <div style="margin-top:22px;font-weight:700;font-size:13px">
-            Sugestões do dia
-          </div>
-
-          <div class="phone-task">🚶 Caminhada leve</div>
-          <div class="phone-task">💧 Beber água</div>
-          <div class="phone-task">🧘 Momento de alongamento</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="phone-heading">Sugestões do dia</div>
+<div class="phone-task">🚶 Caminhada leve</div>
+<div class="phone-task">💧 Beber água</div>
+<div class="phone-task">🧘 Momento de alongamento</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 
 <!-- 5. FUNCIONAMENTO -->
-
 <section class="workflow" id="funcionamento">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Do primeiro passo à construção de um hábito.</h2>
-      <p class="section-desc">
-        O HabitCraft acompanha o usuário e adapta as sugestões
-        de acordo com as informações e o progresso registrados.
-      </p>
-    </div>
+<div class="container">
+<div class="section-heading reveal">
+<span class="eyebrow">Como funciona</span>
+<h2>Do primeiro passo à construção de um hábito.</h2>
+<p class="section-desc">
+O HabitCraft acompanha o usuário e adapta as sugestões
+de acordo com as informações e o progresso registrados.
+</p>
+</div>
 
-    <div class="steps">
-      <article class="step reveal">
-        <b>01</b>
-        <h3>Conhecer</h3>
-        <p>O usuário informa sua rotina, disponibilidade e limites.</p>
-        <span class="step-arrow">→</span>
-      </article>
+<div class="steps">
+<article class="step reveal">
+<b>01</b>
+<h3>Conhecer</h3>
+<p>O usuário informa sua rotina, disponibilidade e limites.</p>
+<span class="step-arrow">→</span>
+</article>
 
-      <article class="step reveal">
-        <b>02</b>
-        <h3>Personalizar</h3>
-        <p>A IA considera as informações fornecidas.</p>
-        <span class="step-arrow">→</span>
-      </article>
+<article class="step reveal">
+<b>02</b>
+<h3>Personalizar</h3>
+<p>A IA considera as informações fornecidas.</p>
+<span class="step-arrow">→</span>
+</article>
 
-      <article class="step reveal">
-        <b>03</b>
-        <h3>Sugerir</h3>
-        <p>O assistente propõe micro-hábitos viáveis.</p>
-        <span class="step-arrow">→</span>
-      </article>
+<article class="step reveal">
+<b>03</b>
+<h3>Sugerir</h3>
+<p>O assistente propõe micro-hábitos viáveis.</p>
+<span class="step-arrow">→</span>
+</article>
 
-      <article class="step reveal">
-        <b>04</b>
-        <h3>Acompanhar</h3>
-        <p>O usuário registra suas atividades e seu progresso.</p>
-        <span class="step-arrow">→</span>
-      </article>
+<article class="step reveal">
+<b>04</b>
+<h3>Acompanhar</h3>
+<p>O usuário registra suas atividades e seu progresso.</p>
+<span class="step-arrow">→</span>
+</article>
 
-      <article class="step reveal">
-        <b>05</b>
-        <h3>Adaptar</h3>
-        <p>A rotina é ajustada gradualmente conforme os registros.</p>
-      </article>
-    </div>
-  </div>
+<article class="step reveal">
+<b>05</b>
+<h3>Adaptar</h3>
+<p>A rotina é ajustada gradualmente conforme os registros.</p>
+</article>
+</div>
+</div>
 </section>
 
 <!-- 6. INTELIGÊNCIA ARTIFICIAL -->
-
 <section class="ai" id="ia">
-  <div class="container">
-    <span class="eyebrow reveal">Tecnologia responsável</span>
-    <h2 class="reveal">Uma IA com propósito e limites.</h2>
+<div class="container">
+<span class="eyebrow reveal">Tecnologia responsável</span>
+<h2 class="reveal">Uma IA com propósito e limites.</h2>
 
-    <p class="section-desc reveal">
-      Utilizamos a técnica de Role Prompting para definir o papel,
-      os objetivos e os limites de comportamento do assistente.
-    </p>
+<p class="section-desc reveal">
+Utilizamos a técnica de Role Prompting para definir o papel,
+os objetivos e os limites de comportamento do assistente.
+</p>
 
-    <div class="ai-layout">
-      <div class="ai-visual reveal">
-        <div>
-          <div class="ai-symbol">✳</div>
-          <h3>ROLE PROMPTING</h3>
-          <p>Uma inteligência artificial orientada por instruções claras.</p>
-        </div>
-      </div>
+<div class="ai-layout">
+<div class="ai-visual reveal">
+<div>
+<div class="ai-symbol">✳</div>
+<h3>ROLE PROMPTING</h3>
+<p>Uma inteligência artificial orientada por instruções claras.</p>
+</div>
+</div>
 
-      <div class="ai-list">
-        <article class="ai-item reveal">
-          <span>💚</span>
-          <div>
-            <strong>Acolhedora</strong>
-            <p>Incentiva sem pressionar ou culpabilizar o usuário.</p>
-          </div>
-        </article>
+<div class="ai-list">
+<article class="ai-item reveal">
+<span>💚</span>
+<div>
+<strong>Acolhedora</strong>
+<p>Incentiva sem pressionar ou culpabilizar o usuário.</p>
+</div>
+</article>
 
-        <article class="ai-item reveal">
-          <span>🎯</span>
-          <div>
-            <strong>Personalizada</strong>
-            <p>Considera a rotina e as informações fornecidas.</p>
-          </div>
-        </article>
+<article class="ai-item reveal">
+<span>🎯</span>
+<div>
+<strong>Personalizada</strong>
+<p>Considera a rotina e as informações fornecidas.</p>
+</div>
+</article>
 
-        <article class="ai-item reveal">
-          <span>🛡️</span>
-          <div>
-            <strong>Responsável</strong>
-            <p>Não inventa dados nem presume informações ausentes.</p>
-          </div>
-        </article>
+<article class="ai-item reveal">
+<span>🛡️</span>
+<div>
+<strong>Responsável</strong>
+<p>Não inventa dados nem presume informações ausentes.</p>
+</div>
+</article>
 
-        <article class="ai-item reveal">
-          <span>⚕️</span>
-          <div>
-            <strong>Segura</strong>
-            <p>Não realiza diagnósticos nem substitui profissionais de saúde.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
+<article class="ai-item reveal">
+<span>⚕️</span>
+<div>
+<strong>Segura</strong>
+<p>Não realiza diagnósticos nem substitui profissionais de saúde.</p>
+</div>
+</article>
+</div>
+</div>
+</div>
 </section>
 
-<!-- 7. IMPACTO E FUTURO -->
-
+<!-- 7. IMPACTO -->
 <section class="impact" id="impacto">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="eyebrow">Impacto e futuro</span>
-      <h2>Pequenas ações. Mudanças duradouras.</h2>
-      <p class="section-desc">
-        O projeto busca tornar a construção de hábitos saudáveis
-        mais acessível, gradual e compatível com a realidade das pessoas.
-      </p>
-    </div>
+<div class="container">
+<div class="section-heading reveal">
+<span class="eyebrow">Impacto e futuro</span>
+<h2>Pequenas ações. Mudanças duradouras.</h2>
+<p class="section-desc">
+O projeto busca tornar a construção de hábitos saudáveis
+mais acessível, gradual e compatível com a realidade das pessoas.
+</p>
+</div>
 
-    <div class="impact-grid">
-      <div class="impact-panel reveal">
-        <h3>✦ Impacto esperado</h3>
-        <div class="impact-row">✓ Menor desistência precoce</div>
-        <div class="impact-row">✓ Mais consistência na rotina</div>
-        <div class="impact-row">✓ Hábitos sustentáveis</div>
-        <div class="impact-row">✓ Maior autonomia</div>
-        <div class="impact-row">✓ Orientação personalizada</div>
-      </div>
+<div class="impact-grid">
+<div class="impact-panel reveal">
+<h3>✦ Impacto esperado</h3>
+<div class="impact-row">✓ Menor desistência precoce</div>
+<div class="impact-row">✓ Mais consistência na rotina</div>
+<div class="impact-row">✓ Hábitos sustentáveis</div>
+<div class="impact-row">✓ Maior autonomia</div>
+<div class="impact-row">✓ Orientação personalizada</div>
+</div>
 
-      <div class="impact-panel reveal">
-        <h3>↗ Próximos passos</h3>
-        <div class="impact-row">01. Testar com iniciantes reais</div>
-        <div class="impact-row">02. Validar os ajustes semanais</div>
-        <div class="impact-row">03. Refinar os micro-hábitos</div>
-        <div class="impact-row">04. Avaliar a experiência dos usuários</div>
-      </div>
-    </div>
-  </div>
+<div class="impact-panel reveal">
+<h3>↗ Próximos passos</h3>
+<div class="impact-row">01. Testar com iniciantes reais</div>
+<div class="impact-row">02. Validar os ajustes semanais</div>
+<div class="impact-row">03. Refinar os micro-hábitos</div>
+<div class="impact-row">04. Avaliar a experiência dos usuários</div>
+</div>
+</div>
+</div>
 </section>
 
 <!-- 8. ENCERRAMENTO -->
-
 <section class="final" id="final">
-  <div class="container reveal">
-    <div class="brand">Habit<span style="color:#a8c5a0">Craft.</span></div>
+<div class="container reveal">
+<div class="brand">Habit<span>Craft.</span></div>
 
-    <h2>Constância vale mais que <span>intensidade.</span></h2>
+<h2>Constância vale mais que <span>intensidade.</span></h2>
 
-    <p>
-      Uma vida mais saudável começa com pequenos passos,
-      respeitando o ritmo e os limites de cada pessoa.
-      A tecnologia pode ser uma grande aliada nessa transformação.
-    </p>
+<p>
+Uma vida mais saudável começa com pequenos passos,
+respeitando o ritmo e os limites de cada pessoa.
+A tecnologia pode ser uma grande aliada nessa transformação.
+</p>
 
-    <a href="#inicio" class="btn">Obrigado pela atenção! ↑</a>
-  </div>
+<a href="#inicio" class="btn">Obrigado pela atenção! ↑</a>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <strong>HabitCraft.</strong> — Tecnologia, saúde e transformação.
-  <br><br>
-  Projeto acadêmico • Inteligência Artificial e hábitos saudáveis
+<strong>HabitCraft.</strong> — Tecnologia, saúde e transformação.
+<br><br>
+Projeto acadêmico • Inteligência Artificial e hábitos saudáveis
 </footer>
-
-<script>
-const progress = document.getElementById('progress');
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
-  progress.style.width = percent + '%';
-}
-
-window.addEventListener('scroll', updateProgress, {passive:true});
-updateProgress();
-
-menuBtn.addEventListener('click', () => {
-  const opened = navLinks.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(opened));
-  menuBtn.textContent = opened ? '×' : '☰';
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.textContent = '☰';
-  });
-});
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.12});
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-const sections = document.querySelectorAll('main section[id]');
-const links = document.querySelectorAll('.nav-links a');
-
-const activeObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      links.forEach(link => {
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === '#' + entry.target.id
-        );
-      });
-    }
-  });
-}, {rootMargin:'-35% 0px -55% 0px'});
-
-sections.forEach(section => activeObserver.observe(section));
-</script>
 
 </body>
 </html>
