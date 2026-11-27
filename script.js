@@ -1,78 +1,106 @@
 
-const progress = document.getElementById('progress');
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
+document.addEventListener('DOMContentLoaded', () => {
 
-// Barra de progresso da página
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = document.getElementById('progress');
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
 
-  const percent = max > 0
-    ? (window.scrollY / max) * 100
-    : 0;
+  // Verifica se os elementos principais existem
+  if (!progress || !menuBtn || !navLinks) {
+    console.error('HabitCraft: elementos do menu não encontrados.');
+    return;
+  }
 
-  progress.style.width = percent + '%';
-}
+  // Barra de progresso
+  function updateProgress() {
+    const max =
+      document.documentElement.scrollHeight - window.innerHeight;
 
-window.addEventListener('scroll', updateProgress, {
-  passive: true
-});
+    const percent = max > 0
+      ? (window.scrollY / max) * 100
+      : 0;
 
-updateProgress();
+    progress.style.width = percent + '%';
+  }
 
-// Menu responsivo
-menuBtn.addEventListener('click', () => {
-  const opened = navLinks.classList.toggle('open');
-
-  menuBtn.setAttribute('aria-expanded', String(opened));
-  menuBtn.textContent = opened ? '×' : '☰';
-});
-
-// Fechar menu após clicar em uma seção
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.textContent = '☰';
+  window.addEventListener('scroll', updateProgress, {
+    passive: true
   });
-});
 
-// Animação dos elementos ao aparecerem na tela
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
+  updateProgress();
+
+  // Menu para celular
+  menuBtn.addEventListener('click', () => {
+    const opened = navLinks.classList.toggle('open');
+
+    menuBtn.setAttribute('aria-expanded', String(opened));
+    menuBtn.textContent = opened ? '×' : '☰';
   });
-}, {
-  threshold: 0.12
-});
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
+  // Fechar menu depois de selecionar uma seção
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
 
-// Identificação da seção atual no menu
-const sections = document.querySelectorAll('main section[id]');
-const links = document.querySelectorAll('.nav-links a');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
 
-const activeObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      links.forEach(link => {
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === '#' + entry.target.id
-        );
+  // Animações ao rolar a página
+  const revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
       });
-    }
-  });
-}, {
-  rootMargin: '-35% 0px -55% 0px'
-});
+    }, {
+      threshold: 0.12
+    });
 
-sections.forEach(section => {
-  activeObserver.observe(section);
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+    revealElements.forEach(element => {
+      element.classList.add('visible');
+    });
+  }
+
+  // Destacar a seção atual no menu
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+
+  if ('IntersectionObserver' in window) {
+
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+
+          links.forEach(link => {
+            const target = link.getAttribute('href');
+
+            link.classList.toggle(
+              'active',
+              target === '#' + entry.target.id
+            );
+          });
+
+        }
+      });
+    }, {
+      rootMargin: '-35% 0px -55% 0px'
+    });
+
+    sections.forEach(section => {
+      activeObserver.observe(section);
+    });
+  }
+
 });
